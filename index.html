@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+        <title>Quick AR Experience</title>
+        <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-extras@7.0.0/dist/aframe-extras.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.2/dist/mindar-image-aframe.prod.js"></script>
+        <style>
+            html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; position: fixed; } 
+            #loader { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: #000; color: #fff; display: flex; align-items: center; justify-content: center; z-index: 999; font-family: sans-serif; }
+            /* Critical CSS to allow clicks to pass through to the 3D canvas */
+            .mindar-ui-overlay, .mindar-ui-scanning { pointer-events: none !important; }
+            video { pointer-events: none !important; }
+            .a-canvas { pointer-events: auto !important; touch-action: none !important; }
+        </style>
+        
+    </head>
+    <body>
+        <div id="loader">Loading AR Experience...</div>
+        
+        <a-scene mindar-image="imageTargetSrc: ./target.mind; uiScanning: no; filterMinCF: 0.0001; filterBeta: 0.001;" color-space="sRGB" renderer="colorManagement: true; physicallyCorrectLights: true; alpha: true;" gltf-model="dracoDecoderPath: https://www.gstatic.com/draco/v1/decoders/;" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+            <a-assets><img id="media-26jm69vq8" src="./ภายในเกียร์.jpg" /></a-assets>
+            <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+            <a-light type="ambient" color="#FFF" intensity="1.5"></a-light>
+            <a-light type="directional" color="#FFF" intensity="1.5" position="0.5 1 1"></a-light>
+            <a-entity mindar-image-target="targetIndex: 0"><a-plane src="#media-26jm69vq8" position="0 0 0" scale="1 1 1" height="0.6671009771986971" width="1" rotation="0 0 0" material="transparent: true; alphaTest: 0.5;"></a-plane></a-entity>
+        </a-scene>
+        <script>
+            document.querySelector('a-scene').addEventListener('arReady', () => { document.getElementById('loader').style.display = 'none'; });
+            
+        </script>
+    </body>
+</html>
